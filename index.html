@@ -548,7 +548,12 @@
 // --- Configura aquí tu proyecto de Supabase ---
 const SUPABASE_URL = 'https://izmtpbdmtzhjpwxzgicr.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_pJMwZanGBMBygA1cZNSK0A_ykxSZglE';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// Esta web no tiene inicio de sesión: siempre se conecta como anónima. Sin esto, el cliente
+// recoge la sesión que otra app del mismo dominio (github.io) haya guardado en el navegador,
+// y la base de datos devuelve las listas vacías porque esa sesión no tiene permisos aquí.
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+});
 
 let bookmarks = [];
 let appSettings = { password_hash: null, keyword_hash: null };
